@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081522">
+  <title>غرفة العمليات المالية | عُمان 2040</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="الرئيسية">
+        <span class="brand-mark">2040</span>
+        <span><strong>غرفة العمليات المالية</strong><small>سلطنة عُمان · محاكاة تعليمية</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="live-pill"><i></i> نظام المحاكاة جاهز</span>
+        <button class="btn btn-ghost btn-small" id="resetTop">إعادة ضبط</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="welcomeScreen" class="welcome-screen">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> FINANCIAL COMMAND CENTER</div>
+          <h1>مستقبل المالية العامة<br><em>يبدأ بقرارك.</em></h1>
+          <p>أربع جهات، ثلاث مراحل، وقرارات مترابطة ترسم المسار المالي لسلطنة عُمان حتى عام 2040.</p>
+          <div class="hero-meta">
+            <span>15 دقيقة</span><b>·</b><span>4 فرق</span><b>·</b><span>3 جولات</span>
+          </div>
+          <button class="btn btn-primary btn-large" id="startBtn">بدء المحاكاة <span>←</span></button>
+        </div>
+        <div class="hero-visual">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-core">
+            <span class="core-overline">OMAN</span>
+            <strong>2040</strong>
+            <span class="core-underline">FINANCIAL FUTURE</span>
+          </div>
+          <div class="float-card float-a"><small>الإيرادات غير النفطية</small><strong>3.641 <i>مليار ر.ع</i></strong><span>بيانات 2025</span></div>
+          <div class="float-card float-b"><small>الاستدامة المالية</small><strong>قرار اليوم</strong><span>أثر يمتد إلى 2040</span></div>
+          <div class="visual-grid"></div>
+        </div>
+      </section>
+
+      <section id="dashboardScreen" class="dashboard hidden">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">LIVE SIMULATION / <span id="roundLabel">BASELINE</span></div>
+            <h2 id="screenTitle">لوحة الوضع المالي</h2>
+            <p id="screenSubtitle">نقطة الانطلاق: بيانات الأداء الفعلي لعام 2025 الواردة في البحث.</p>
+          </div>
+          <div class="year-chip"><small>السنة الحالية</small><strong id="currentYear">2025</strong></div>
+        </div>
+
+        <div class="stats-grid" id="baselineStats">
+          <article class="stat-card"><span>الإيرادات العامة</span><strong>12.122</strong><small>مليار ريال عُماني</small><b class="stat-icon">↗</b></article>
+          <article class="stat-card"><span>الإيرادات النفطية</span><strong>8.481</strong><small>مليار ريال عُماني</small><b class="stat-icon">◈</b></article>
+          <article class="stat-card"><span>الإيرادات غير النفطية</span><strong>3.641</strong><small>مليار ريال عُماني</small><b class="stat-icon">◇</b></article>
+          <article class="stat-card"><span>العجز المالي</span><strong>461</strong><small>مليون ريال عُماني</small><b class="stat-icon">⌁</b></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel indicators-panel">
+            <div class="panel-heading"><div><span class="section-kicker">PERFORMANCE MONITOR</span><h3>مؤشرات الأداء</h3></div><span class="tag">نقاط افتراضية / 100</span></div>
+            <div id="indicators" class="indicators"></div>
+            <div class="chart-note">تُستخدم النقاط لتمثيل أثر قرارات المحاكاة فقط، ولا تمثل نسباً أو توقعات مالية رسمية.</div>
+          </section>
+          <section class="panel event-panel">
+            <div class="panel-heading"><div><span class="section-kicker">ECONOMIC ALERT</span><h3>الحدث الحالي</h3></div><span class="alert-dot"></span></div>
+            <div id="eventContent" class="event-content">
+              <div class="event-symbol">◎</div><span class="event-label">نقطة البداية</span>
+              <h4>استعدوا لاتخاذ القرار</h4>
+              <p>ستظهر الأحداث الاقتصادية عند الانتقال بين مراحل المحاكاة.</p>
+            </div>
+            <div class="event-footer"><span>غرفة العمليات المالية</span><span id="eventStage">2025</span></div>
+          </section>
+        </div>
+
+        <section class="panel teams-panel">
+          <div class="panel-heading"><div><span class="section-kicker">DECISION UNITS</span><h3>الجهات المشاركة</h3></div><span class="tag" id="teamStatus">4 جهات بانتظار القرار</span></div>
+          <div class="team-grid" id="teamCards"></div>
+        </section>
+
+        <section id="decisionPanel" class="panel decision-panel">
+          <div class="panel-heading"><div><span class="section-kicker">DECISION PROTOCOL</span><h3 id="decisionHeading">اعتماد قرارات الجولة</h3></div><span class="tag tag-gold">قرار واحد لكل جهة</span></div>
+          <p class="decision-intro">اختاري القرار الذي أعلنه ممثل كل فريق. بعد إدخال قرارات الجهات الأربع، اعتمدي الجولة لعرض أثرها التراكمي.</p>
+          <div id="decisionForms" class="decision-forms"></div>
+          <div class="decision-actions">
+            <span id="decisionHint">لم يتم اعتماد أي قرار بعد.</span>
+            <button class="btn btn-primary" id="applyRoundBtn" disabled>اعتماد القرارات وإظهار النتائج <span>←</span></button>
+          </div>
+        </section>
+
+        <section id="resultPanel" class="panel result-panel hidden">
+          <div class="panel-heading"><div><span class="section-kicker">ROUND REPORT</span><h3>تقرير نتائج المرحلة</h3></div><span class="tag tag-success">تم اعتماد الجولة</span></div>
+          <div id="roundResult"></div>
+          <div class="result-actions">
+            <button class="btn btn-secondary" id="showDashboardBtn">العودة إلى المؤشرات</button>
+            <button class="btn btn-primary" id="nextRoundBtn">الانتقال إلى المرحلة التالية <span>←</span></button>
+          </div>
+        </section>
+
+        <section id="finalPanel" class="panel final-panel hidden">
+          <div class="final-banner">
+            <div class="eyebrow">MISSION COMPLETED</div>
+            <div class="final-year">2040</div>
+            <h2>وصلتم إلى نهاية الرحلة المالية</h2>
+            <p>هذه هي المحصلة التراكمية للقرارات التي اتخذتها الجهات الأربع عبر المراحل الثلاث.</p>
+          </div>
+          <div id="finalSummary"></div>
+          <div class="final-actions">
+            <button class="btn btn-secondary" id="backToResultsBtn">عرض المؤشرات النهائية</button>
+            <button class="btn btn-primary" id="restartBtn">بدء محاكاة جديدة <span>↻</span></button>
+          </div>
+        </section>
+
+        <footer class="footer-note">
+          <span>OMAN 2040 · FINANCIAL COMMAND CENTER</span>
+          <span>نموذج تعليمي افتراضي وليس توقعاً مالياً رسمياً</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
